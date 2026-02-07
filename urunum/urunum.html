@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hayal Studio |  El Sanatları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+    .logo {
+    font-size: 1.8rem !important; /* Diğer kodların ezmemesi için !important ekledik */
+    font-weight: 800;
+    text-decoration: none;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -1px;
+    transition: 0.3s;
+}
+
+.logo span {
+    color: #b37e56 !important;
+    position: relative;
+}
+
+.logo span::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #b37e56;
+    display: inline-block;
+    border-radius: 50%;
+    margin-left: 5px;
+    box-shadow: 0 0 15px #b37e56;
+}
+
+
+
+/* Ekstra Derinlik: Cam Efekti Veren Bir Katman */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(179, 126, 86, 0.05) 0%, transparent 80%);
+    z-index: -1;
+    pointer-events: none;
+}
+        /* --- GENEL TASARIM --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #0a0a0c; 
+            color: #ffffff; 
+            line-height: 1.6;
+            background-image: radial-gradient(at 0% 0%, rgba(179, 126, 86, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(37, 211, 102, 0.1) 0px, transparent 50%);
+        }
+
+        /* --- MENÜ --- */
+        nav {
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-logo { font-size: 1.4rem; font-weight: 800; color: #b37e56; text-decoration: none; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; opacity: 0.7; transition: 0.3s; }
+        .nav-links a:hover { opacity: 1; }
+
+        /* --- HERO (BAŞLIK) --- */
+        .hero { padding: 80px 5% 40px; text-align: center; }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; letter-spacing: -2px; margin-bottom: 10px; }
+        .hero p { color: #888; max-width: 600px; margin: 0 auto; }
+
+        /* --- ÜRÜN KARTLARI --- */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 5%; }
+        .product-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 25px; 
+}
+
+.product-card { 
+    background: rgba(255, 255, 255, 0.03); 
+    border: 2px solid var(--card-color); /* Renk kalıyor */
+    border-radius: 25px; 
+    padding: 15px; 
+    transition: 0.3s ease; /* Zıplama efekti kaldırıldı, sadece yumuşak geçiş */
+    cursor: pointer;
+    position: relative;
+}
+
+.product-card:hover { 
+    background: rgba(255, 255, 255, 0.08);
+    /* Sadece hafif bir parlama, boyut büyümesi yok */
+    box-shadow: 0 10px 25px var(--glow-color); 
+}
+
+.product-image { 
+    width: 100%; 
+    height: 300px; /* Boyut sabitlendi */
+    border-radius: 18px; 
+    overflow: hidden; 
+}
+
+.product-image img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+        /* --- HAKKIMIZDA & İLETİŞİM --- */
+        section { padding: 100px 8%; border-top: 1px solid rgba(255,255,255,0.05); }
+        .section-title { font-size: 2.5rem; margin-bottom: 30px; font-weight: 800; }
+        .about-content { display: flex; flex-wrap: wrap; gap: 50px; align-items: center; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .contact-box { background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; text-align: center; }
+
+        /* --- MODAL (GALERİ) --- */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(15px); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        .modal.active { display: flex; }
+        .modal-content { background: #161618; border: 1px solid rgba(255,255,255,0.1); width: 90%; max-width: 1000px; border-radius: 40px; display: flex; flex-wrap: wrap; overflow: hidden; position: relative; }
+        .gallery-col { flex: 1.2; padding: 20px; background: #111; min-width: 300px; }
+        .main-img-container { width: 100%; height: 400px; border-radius: 20px; overflow: hidden; margin-bottom: 15px; }
+        .thumb-row { display: flex; gap: 10px; overflow-x: auto; }
+        .thumb { width: 60px; height: 60px; border-radius: 10px; cursor: pointer; opacity: 0.4; transition: 0.3s; object-fit: cover; }
+        .thumb.active { opacity: 1; border: 2px solid #b37e56; }
+        .details-col { flex: 1; padding: 40px; min-width: 300px; }
+        .modal-close { position: absolute; top: 20px; right: 25px; font-size: 2rem; cursor: pointer; }
+
+        .btn-whatsapp { background: #25d366; color: white; text-decoration: none; padding: 15px 30px; border-radius: 100px; display: inline-block; font-weight: 700; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+
+    <nav>
+        <a href="#" class="nav-logo">HAYAL.STUDIO</a>
+        <div class="nav-links">
+            <a href="#about">Hakkımızda</a>
+            <a href="#contact">İletişim</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>El Emeği Oyuncaklarımız</h1>
+        <p>Hepsi sizler için özel tasarlanıldı.</p>
+    </header>
+
+    <main class="container">
+    <div class="product-grid">
+        <div class="product-card" style="--card-color: #ff9f43; --glow-color: rgba(255, 159, 67, 0.3);" 
+             data-title="Ördek" data-price="450 TL" data-desc="Organik pamuk ipi..." data-images="ordek.jpg">
+            <div class="product-image"><img src="ordek.jpg"></div>
+            <div class="product-info"><h3>Ördek</h3><p class="product-price" style="color:#ff9f43;">450 TL</p></div>
+        </div>
+
+        <div class="product-card" style="--card-color: #48dbfb; --glow-color: rgba(72, 219, 251, 0.3);" 
+             data-title="Lina Bebek" data-price="600 TL" data-desc="..." data-images="...">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30"></div>
+            <div class="product-info"><h3>Lina Bebek</h3><p class="product-price" style="color:#48dbfb;">600 TL</p></div>
+        </div>
+
+        <div class="product-card" style="--card-color: #ff9ff3; --glow-color: rgba(255, 159, 243, 0.3);" 
+             data-title="Mavi Tavşan" data-price="500 TL" data-desc="..." data-images="...">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1583556015183-5003b0c0369c"></div>
+            <div class="product-info"><h3>Mavi Tavşan</h3><p class="product-price" style="color:#ff9ff3;">500 TL</p></div>
+        </div>
+
+        <div class="product-card" style="--card-color: #1dd1a1; --glow-color: rgba(29, 209, 161, 0.3);" 
+             data-title="Uyku Arkadaşı" data-price="350 TL" data-desc="..." data-images="...">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176"></div>
+            <div class="product-info"><h3>Uyku Arkadaşı</h3><p class="product-price" style="color:#1dd1a1;">350 TL</p></div>
+        </div>
+    </div>
+</main>
+
+    <section id="about">
+        <div class="about-content">
+            <div style="flex:1;">
+                <h2 class="section-title">Biz Kimiz?</h2>
+                <p>Hayal Studio, sevgiyle örülen her bir ilmeğin bir hikayesi olduğuna inanır. Tamamen doğal malzemelerle, çocuklarınız için en güvenli oyuncakları tasarlıyoruz.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?w=500" style="flex:1; border-radius:30px; max-width:400px;">
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title" style="text-align:center;">Bize Ulaşın</h2>
+        <div class="contact-grid">
+            <a href="https://wa.me/905001234567" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="contact-box" style="border: 1px solid rgba(37, 211, 102, 0.3); background: rgba(37, 211, 102, 0.05);">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">💬</div>
+                    <h3 style="color: #25d366;">WhatsApp</h3>
+                    <p style="color: #888;">Hızlıca mesaj gönderin<br>Anında cevaplayalım</p>
+                </div>
+            </a>
+
+           <a href="https://instagram.com/rbugralg" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="contact-box" style="
+        position: relative;
+        background: rgba(255, 255, 255, 0.03);
+        border: 2px solid transparent;
+        background-image: linear-gradient(rgba(22, 22, 24, 1), rgba(22, 22, 24, 1)), 
+                          linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        transition: transform 0.3s ease;
+    ">
+        <div style="
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            filter: blur(20px);
+            opacity: 0.15;
+            z-index: -1;
+        "></div>
+
+        <div style="font-size: 2.5rem; margin-bottom: 10px;">📸</div>
+        <h3 style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); 
+                   -webkit-background-clip: text; 
+                   -webkit-text-fill-color: transparent;
+                   font-weight: 800;">
+            Instagram
+        </h3>
+        <p style="color: #aaa;">@<br>Hikayelerimizi kaçırmayın</p>
+    </div>
+</a>
+
+            <a href="mailto:merhaba@hayal.studio" style="text-decoration: none; color: inherit;">
+    <div class="contact-box" style="
+        position: relative;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        transition: all 0.4s ease;
+    ">
+        <div style="
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0, 150, 255, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        "></div>
+
+        <div style="position: relative; z-index: 1;">
+            <div style="font-size: 2.5rem; margin-bottom: 10px; filter: drop-shadow(0 0 10px rgba(0, 150, 255, 0.5));">✉️</div>
+            <h3 style="background: linear-gradient(to bottom, #fff, #888); 
+                       -webkit-background-clip: text; 
+                       -webkit-text-fill-color: transparent;
+                       font-weight: 800;">
+                E-Posta
+            </h3>
+            <p style="color: #aaa;">merhaba@hayal.studio<br>İş birlikleri ve sorular için</p>
+        </div>
+
+        <div style="
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(to right, transparent, #0096ff, transparent);
+        "></div>
+    </div>
+</a>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="gallery-col">
+                <div class="main-img-container"><img id="modalMainImg" src="" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div id="thumbRow" class="thumb-row"></div>
+            </div>
+            <div class="details-col">
+                <h2 id="modalTitle" style="font-size:2.5rem; margin-bottom:15px;"></h2>
+                <p id="modalDesc" style="color:#aaa; margin-bottom:20px;"></p>
+                <div id="modalPrice" style="font-size:1.8rem; font-weight:700; color:#b37e56;"></div>
+                <a id="modalWa" href="#" target="_blank" class="btn-whatsapp">WhatsApp ile Sipariş Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var whatsappNo = "905001234567"; 
+        const modal = document.getElementById('productModal');
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const imgs = card.dataset.images.split(',');
+                document.getElementById('modalTitle').textContent = card.dataset.title;
+                document.getElementById('modalDesc').textContent = card.dataset.desc;
+                document.getElementById('modalPrice').textContent = card.dataset.price;
+                
+                const mainImg = document.getElementById('modalMainImg');
+                mainImg.src = imgs[0];
+                
+                const thumbRow = document.getElementById('thumbRow');
+                thumbRow.innerHTML = '';
+                imgs.forEach((src, i) => {
+                    const t = document.createElement('img');
+                    t.src = src; t.className = 'thumb' + (i===0?' active':'');
+                    t.onclick = (e) => {
+                        e.stopPropagation();
+                        mainImg.src = src;
+                        document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+                        t.classList.add('active');
+                    };
+                    thumbRow.appendChild(t);
+                });
+
+                document.getElementById('modalWa').href = "https://wa.me/" + whatsappNo + "?text=" + encodeURIComponent(card.dataset.title + " hakkında bilgi almak istiyorum.");
+                modal.classList.add('active');
+            });
+        });
+
+        function closeModal() { modal.classList.remove('active'); }
+        window.onclick = (e) => { if(e.target == modal) closeModal(); }
+    </script>
+</body>
+</html>
